@@ -1,0 +1,376 @@
+/**
+ * CoMPAS OpenSCD theme for pydata-sphinx-theme.
+ * Colors come from the LF Energy CoMPAS logo:
+ *   CoMPAS blue  #009ade
+ *   LF navy      #003764
+ *   gear grey    #d1d1d1
+ * The primary color is a darker CoMPAS blue so links reach 4.5:1 contrast on white.
+ */
+
+:root {
+  --compas-blue: #009ade;
+  --compas-navy: #003764;
+  --compas-navy-deep: #001f38;
+  --compas-grey: #d1d1d1;
+
+  --pst-font-family-base: 'Roboto', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --pst-font-family-heading: var(--pst-font-family-base);
+  --pst-font-weight-heading: 600;
+  --pst-header-height: 4rem;
+}
+
+html[data-theme='light'] {
+  --pst-color-primary: #0077ad;
+  --pst-color-primary-bg: rgba(0, 154, 222, 0.1);
+  --pst-color-secondary: #009ade;
+  --pst-color-secondary-bg: rgba(0, 154, 222, 0.1);
+  --pst-color-accent: #009ade;
+  --pst-color-link: #0077ad;
+  --pst-color-link-hover: #005379;
+  --pst-color-heading: #1c1e21;
+  --pst-color-inline-code: #003764;
+  --pst-color-inline-code-links: #0077ad;
+  --pst-color-target: rgba(0, 154, 222, 0.12);
+  --pst-color-table-row-hover-bg: rgba(0, 154, 222, 0.08);
+  --pst-color-info: #0077ad; /* note admonitions */
+  --pst-color-info-bg: #e3f3fc;
+}
+
+html[data-theme='dark'] {
+  --pst-color-primary: #3fb3e6;
+  --pst-color-primary-bg: rgba(63, 179, 230, 0.15);
+  --pst-color-secondary: #66c2eb;
+  --pst-color-secondary-bg: rgba(63, 179, 230, 0.15);
+  --pst-color-accent: #3fb3e6;
+  --pst-color-link: #3fb3e6;
+  --pst-color-link-hover: #8dd2f0;
+  --pst-color-inline-code: #8dd2f0;
+  --pst-color-inline-code-links: #3fb3e6;
+  --pst-color-target: rgba(63, 179, 230, 0.18);
+  --pst-color-table-row-hover-bg: rgba(63, 179, 230, 0.12);
+  --pst-color-info: #3fb3e6;
+  --pst-color-info-bg: #0b2c45;
+}
+
+/* -- Header: wide CoMPAS logo ------------------------------------------- */
+
+.bd-header .navbar-brand img.logo__image {
+  height: 2.5rem;
+}
+
+.bd-header .navbar-nav .nav-link {
+  font-weight: 500;
+}
+
+/* Active top-level section: CoMPAS blue underline */
+.bd-header ul.navbar-nav > li.nav-item.current > .nav-link {
+  color: var(--pst-color-primary);
+  border-bottom-color: var(--compas-blue);
+}
+
+/* -- Sidebar: active page gets a blue marker -------------------------------- */
+
+nav.bd-links li > a:hover,
+nav.bd-links .current > a {
+  color: var(--pst-color-primary);
+}
+
+nav.bd-links .current > a {
+  box-shadow: inset 3px 0 0 var(--compas-blue);
+  background-color: var(--pst-color-primary-bg);
+  border-radius: 0 4px 4px 0;
+}
+
+/* -- Content ---------------------------------------------------------------- */
+
+/* Tables are used a lot in the reference pages */
+.bd-article table thead tr {
+  background-color: rgba(0, 154, 222, 0.08);
+}
+
+/* Code block titles (Docusaurus title="..."), styled as a tab on the block */
+div.code-block-caption {
+  background-color: var(--compas-navy);
+  color: #fff;
+  font-family: var(--pst-font-family-monospace);
+  font-size: 0.85em;
+  border-radius: 0.25rem 0.25rem 0 0;
+  padding: 0.4rem 0.9rem;
+}
+
+html[data-theme='dark'] div.code-block-caption {
+  background-color: #0b2c45;
+}
+
+div.code-block-caption + div.highlight pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Cards (generated category pages, landing page) */
+.sd-card {
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.sd-card.sd-card-hover:hover,
+.sd-card:has(a.sd-stretched-link):hover {
+  border-color: var(--compas-blue);
+  box-shadow: 0 6px 20px rgba(0, 55, 100, 0.12);
+  transform: translateY(-2px);
+}
+
+.sd-card .sd-card-title {
+  color: var(--pst-color-heading);
+  font-weight: 600;
+}
+
+/* -- Landing page ----------------------------------------------------------- */
+
+/* The page needs an H1 for its title; the hero shows it instead. */
+section#compas-openscd > h1 {
+  display: none;
+}
+
+.compas-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin: 0 0 3rem;
+  padding: 4rem 3rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(0, 154, 222, 0.45), transparent 55%),
+    linear-gradient(135deg, #003764 0%, #00467d 60%, #005f99 100%);
+  overflow: hidden;
+}
+
+.compas-hero__text {
+  max-width: 36rem;
+}
+
+.compas-hero p.compas-hero__title {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  color: #fff;
+}
+
+.compas-hero p.compas-hero__subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #e3f3fc;
+  margin: 0 0 2rem;
+}
+
+.compas-hero__logo {
+  width: 26rem;
+  max-width: 40%;
+  height: auto;
+}
+
+.compas-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.compas-btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease;
+}
+
+.compas-btn--primary {
+  background-color: #fff;
+  border: 2px solid #fff;
+  color: var(--compas-navy) !important;
+}
+
+.compas-btn--primary:hover {
+  background-color: #e3f3fc;
+  border-color: #e3f3fc;
+}
+
+.compas-btn--outline {
+  background-color: transparent;
+  border: 2px solid #fff;
+  color: #fff !important;
+}
+
+.compas-btn--outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.compas-sections .sd-card-body {
+  font-size: 1rem;
+}
+
+.compas-sections .compas-card-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--pst-color-primary);
+  font-weight: 600;
+}
+
+.compas-hero a.compas-hero__eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e3f3fc;
+  text-decoration: none;
+}
+
+.compas-hero a.compas-hero__eyebrow:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .compas-hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .compas-hero p.compas-hero__title {
+    font-size: 2.25rem;
+  }
+
+  .compas-hero__logo {
+    width: 16rem;
+    max-width: 80%;
+  }
+}
+
+/* -- Footer: LF navy -------------------------------------------------------- */
+
+.bd-footer {
+  background-color: var(--compas-navy);
+  border-top: 3px solid var(--compas-blue);
+  color: #cfe9f7;
+}
+
+html[data-theme='dark'] .bd-footer {
+  background-color: var(--compas-navy-deep);
+}
+
+.bd-footer .footer-items__start {
+  width: 100%;
+}
+
+.compas-footer {
+  width: 100%;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.compas-footer__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 6rem;
+}
+
+.compas-footer p.compas-footer__title {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.compas-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.compas-footer li {
+  margin: 0.3rem 0;
+}
+
+.compas-footer a {
+  color: #cfe9f7;
+  text-decoration: none;
+}
+
+.compas-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.compas-footer p.compas-footer__copyright {
+  margin: 2rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #cfe9f7;
+}
+
+/* -- Landing page fixes ------------------------------------------------------ */
+
+/* pydata-sphinx-theme gives images a light backdrop in dark mode; the hero is always navy. */
+html[data-theme='dark'] .compas-hero img.compas-hero__logo {
+  background: transparent;
+  filter: none;
+}
+
+/* No "Next" link under the landing page */
+.bd-main:has(section#compas-openscd) .prev-next-area {
+  display: none;
+}
+
+/* Diagrams keep their light CoMPAS palette in dark mode, on a light panel */
+html[data-theme='dark'] pre.mermaid,
+html[data-theme='dark'] div.mermaid-container {
+  background-color: #f5fafd;
+}
+
+/* Mermaid's darkMode flag recomputes node colors; keep the CoMPAS palette. */
+html[data-theme='dark'] .mermaid svg .node rect,
+html[data-theme='dark'] .mermaid svg .node path,
+html[data-theme='dark'] .mermaid svg .node polygon,
+html[data-theme='dark'] .mermaid svg .node circle {
+  fill: #e3f3fc !important;
+  stroke: #009ade !important;
+}
+
+html[data-theme='dark'] .mermaid svg .cluster rect {
+  fill: #f5fafd !important;
+  stroke: #0077ad !important;
+}
+
+html[data-theme='dark'] .mermaid svg .nodeLabel,
+html[data-theme='dark'] .mermaid svg .cluster-label,
+html[data-theme='dark'] .mermaid svg .cluster-label span,
+html[data-theme='dark'] .mermaid svg .edgeLabel,
+html[data-theme='dark'] .mermaid svg .edgeLabel span {
+  color: #003764 !important;
+  fill: #003764 !important;
+}
+
+html[data-theme='dark'] .mermaid svg .edgeLabel,
+html[data-theme='dark'] .mermaid svg .edgeLabel rect,
+html[data-theme='dark'] .mermaid svg .labelBkg {
+  background-color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+html[data-theme='dark'] .mermaid svg .flowchart-link {
+  stroke: #003764 !important;
+}
+
+html[data-theme='dark'] .mermaid svg marker path,
+html[data-theme='dark'] .mermaid svg .marker {
+  fill: #003764 !important;
+  stroke: #003764 !important;
+}

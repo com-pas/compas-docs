@@ -13,6 +13,7 @@ extensions = [
 ]
 
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+templates_path = ["_templates"]
 
 # -- MyST (Markdown) ---------------------------------------------------------
 
@@ -30,6 +31,7 @@ html_theme = "pydata_sphinx_theme"
 html_title = "CoMPAS OpenSCD"
 html_favicon = "_static/img/compas-favicon.png"
 html_static_path = ["_static"]
+html_css_files = ["css/compas.css"]
 html_show_sourcelink = False
 
 html_theme_options = {
@@ -39,6 +41,8 @@ html_theme_options = {
         "alt_text": "LF Energy CoMPAS",
     },
     "navbar_align": "left",
+    "header_links_before_dropdown": 6,
+    "navbar_end": ["theme-switcher", "navbar-icon-links"],
     "icon_links": [
         {
             "name": "CoMPAS on GitHub",
@@ -52,6 +56,13 @@ html_theme_options = {
         },
     ],
     "show_toc_level": 2,
+    "search_as_you_type": True,  # live results under the ⌘K search box
+    "navigation_with_keys": True,
+    "footer_start": ["compas-footer"],
+    "footer_center": [],
+    "footer_end": [],
+    "pygments_light_style": "github-light",
+    "pygments_dark_style": "dracula",
 }
 
 html_sidebars = {"index": []}  # landing page: full width, no sidebar
@@ -60,3 +71,27 @@ html_context = {"default_mode": "auto"}  # follow the OS light/dark preference
 # -- Mermaid -----------------------------------------------------------------
 
 mermaid_version = "11"
+mermaid_d3_zoom = False
+# Diagrams in CoMPAS colors, the same in light and dark mode
+mermaid_light_theme = "base"
+mermaid_dark_theme = "base"
+mermaid_init_config = {
+    "startOnLoad": False,
+    "themeVariables": {
+        "fontFamily": "Roboto, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif",
+        # Set explicitly: in dark mode Mermaid would otherwise invert derived colors.
+        "background": "#ffffff",
+        "primaryColor": "#e3f3fc",
+        "primaryBorderColor": "#009ade",
+        "primaryTextColor": "#003764",
+        "mainBkg": "#e3f3fc",
+        "nodeBorder": "#009ade",
+        "nodeTextColor": "#003764",
+        "textColor": "#003764",
+        "titleColor": "#003764",
+        "lineColor": "#003764",
+        "clusterBkg": "#f5fafd",
+        "clusterBorder": "#0077ad",
+        "edgeLabelBackground": "#ffffff",
+    },
+}
