@@ -1,0 +1,7 @@
+sphinx>=9.2,<10
+myst-parser>=5.2,<6
+pydata-sphinx-theme>=0.25
+sphinx-design>=0.8
+sphinx-copybutton>=0.5
+sphinxcontrib-mermaid>=2.1
+sphinx-autobuild>=2025.8
