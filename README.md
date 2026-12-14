@@ -6,21 +6,32 @@ Documentation for CoMPAS OpenSCD: for engineers who configure IEC 61850 systems,
 It is built with [Sphinx](https://www.sphinx-doc.org/) and the [PyData Sphinx Theme](https://pydata-sphinx-theme.readthedocs.io/).
 Pages are written in Markdown ([MyST](https://myst-parser.readthedocs.io/)).
 
+## Prerequisites
+
+- Python >=3.13
+- Make
+
 ## Getting started
 
-You need Python 3.13.
+```sh
+make install   # create .venv if needed and install requirements
+make start     # live-reloading preview; opens in your browser
+```
+
+`make install` uses `python3.13` by default. To use another compatible interpreter, set `PYTHON` to python interpreter path, e.g.:
 
 ```sh
-make install   # create .venv and install requirements.txt
-make start     # live-reloading preview, opens in your browser
+PYTHON=python3.13 make install
 ```
+
+Run `make install` again after changing `requirements.txt`. To recreate the virtual environment from scratch, remove `.venv` and run `make install`.
 
 Other targets:
 
-| Command      | What it does                                            |
-| ------------ | ------------------------------------------------------- |
-| `make html`  | One-off build into `_build/html`. Fails on any warning. |
-| `make clean` | Remove the build output                                 |
+```sh
+make html     # one-off build into _build/html. Fails on any warnings
+make clean    # remove the build output
+```
 
 ## Structure
 
@@ -29,7 +40,7 @@ The site has four sections, one for each audience:
 | Section        | Folder                 | For whom                           | What they do there                                  |
 | -------------- | ---------------------- | ---------------------------------- | --------------------------------------------------- |
 | Home           | `docs/index.md`        | Everyone                           | Learn what CoMPAS is and choose a path.             |
-| User Guide     | `docs/user-guide/`     | Engineers at utilities and vendors | Configure IEC 61850 systems. *Written later.*       |
+| User Guide     | `docs/user-guide/`     | Engineers at utilities and vendors | Configure IEC 61850 systems.                        |
 | Developer Docs | `docs/developer-docs/` | Plugin developers and integrators  | Build plugins, use the backend APIs and run CoMPAS. |
 | Contribute     | `docs/contribute/`     | Contributors and maintainers       | Change CoMPAS itself: core, plugins, backend, docs. |
 

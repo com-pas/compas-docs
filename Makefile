@@ -1,23 +1,29 @@
-PYTHON ?= python3.13
+PYTHON ?= python3
 VENV   ?= .venv
-PY     ?= $(VENV)/bin/python
-SPHINX  = $(VENV)/bin/sphinx-build
+PY      := $(VENV)/bin/python
+PIP     := $(PY) -m pip
 SOURCE  = docs
 BUILD   = _build
+DEPS    = $(VENV)/.requirements-installed
 
 .PHONY: install start html clean
 
-install:
-	rm -rf $(VENV)
+
+$(PY):
 	$(PYTHON) -m venv $(VENV)
-	$(VENV)/bin/pip install --upgrade pip
-	$(VENV)/bin/pip install -r requirements.txt
 
-start:
-	$(VENV)/bin/sphinx-autobuild $(SOURCE) $(BUILD)/html --open-browser
+$(DEPS): requirements.txt | $(PY)
+	$(PIP) install --upgrade pip
+	$(PIP) install -r requirements.txt
+	touch $(DEPS)
 
-html:
-	$(VENV)/bin/sphinx-build -M html $(SOURCE) $(BUILD) -W --keep-going $(SPHINXOPTS)
+install: $(DEPS)
+
+start: install
+	$(PY) -m sphinx_autobuild $(SOURCE) $(BUILD)/html --open-browser
+
+html: install
+	$(PY) -m sphinx -M html $(SOURCE) $(BUILD) -W --keep-going $(SPHINXOPTS)
 
 clean:
 	rm -rf $(BUILD)
