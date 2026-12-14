@@ -329,48 +329,57 @@ html[data-theme='dark'] .compas-hero img.compas-hero__logo {
   display: none;
 }
 
-/* Diagrams keep their light CoMPAS palette in dark mode, on a light panel */
-html[data-theme='dark'] pre.mermaid,
-html[data-theme='dark'] div.mermaid-container {
-  background-color: #f5fafd;
+/* -- Mermaid diagrams in dark mode ------------------------------------------ */
+
+html[data-theme='dark'] pre.mermaid > svg {
+  filter: none;
 }
 
-/* Mermaid's darkMode flag recomputes node colors; keep the CoMPAS palette. */
+html[data-theme='dark'] pre.mermaid,
+html[data-theme='dark'] div.mermaid-container {
+  background-color: transparent;
+}
+
 html[data-theme='dark'] .mermaid svg .node rect,
 html[data-theme='dark'] .mermaid svg .node path,
 html[data-theme='dark'] .mermaid svg .node polygon,
-html[data-theme='dark'] .mermaid svg .node circle {
-  fill: #e3f3fc !important;
-  stroke: #009ade !important;
+html[data-theme='dark'] .mermaid svg .node circle,
+html[data-theme='dark'] .mermaid svg .node ellipse {
+  fill: #0b2c45 !important;
+  stroke: #3fb3e6 !important;
 }
 
 html[data-theme='dark'] .mermaid svg .cluster rect {
-  fill: #f5fafd !important;
-  stroke: #0077ad !important;
+  fill: rgba(63, 179, 230, 0.06) !important;
+  stroke: #2a6f91 !important;
 }
 
 html[data-theme='dark'] .mermaid svg .nodeLabel,
+html[data-theme='dark'] .mermaid svg .nodeLabel p,
 html[data-theme='dark'] .mermaid svg .cluster-label,
 html[data-theme='dark'] .mermaid svg .cluster-label span,
 html[data-theme='dark'] .mermaid svg .edgeLabel,
-html[data-theme='dark'] .mermaid svg .edgeLabel span {
-  color: #003764 !important;
-  fill: #003764 !important;
+html[data-theme='dark'] .mermaid svg .edgeLabel span,
+html[data-theme='dark'] .mermaid svg .edgeLabel p {
+  color: #e3f3fc !important;
+  fill: #e3f3fc !important;
 }
 
+/* Edge labels sit on the page background, so lines stop cleanly at the text */
 html[data-theme='dark'] .mermaid svg .edgeLabel,
+html[data-theme='dark'] .mermaid svg .edgeLabel p,
 html[data-theme='dark'] .mermaid svg .edgeLabel rect,
 html[data-theme='dark'] .mermaid svg .labelBkg {
-  background-color: #ffffff !important;
-  fill: #ffffff !important;
+  background-color: var(--pst-color-background) !important;
+  fill: var(--pst-color-background) !important;
 }
 
 html[data-theme='dark'] .mermaid svg .flowchart-link {
-  stroke: #003764 !important;
+  stroke: #8dd2f0 !important;
 }
 
 html[data-theme='dark'] .mermaid svg marker path,
 html[data-theme='dark'] .mermaid svg .marker {
-  fill: #003764 !important;
-  stroke: #003764 !important;
+  fill: #8dd2f0 !important;
+  stroke: #8dd2f0 !important;
 }
