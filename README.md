@@ -18,7 +18,7 @@ make install   # create .venv if needed and install requirements
 make start     # live-reloading preview; opens in your browser
 ```
 
-`make install` uses `python3.13` by default. To use another compatible interpreter, set `PYTHON` to python interpreter path, e.g.:
+To use another compatible python interpreter, set `PYTHON` to python interpreter path, e.g.:
 
 ```sh
 PYTHON=python3.13 make install
