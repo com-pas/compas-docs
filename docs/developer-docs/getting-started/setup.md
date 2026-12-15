@@ -1,11 +1,11 @@
 # Set up your environment
 
-You need three things: Node.js, an editor and an CoMPAS OpenSCD to test in.
+You need three things: Node.js, an editor and a local CoMPAS OpenSCD to test in.
 This takes about 10 minutes.
 
 ## 1. Install Node.js
 
-Install the current **LTS** version of [Node.js](https://nodejs.org/).
+Install [Node.js](https://nodejs.org/) **24 or newer**.
 It includes `npm` and `npx`.
 
 Check the version:
@@ -14,10 +14,11 @@ Check the version:
 node --version
 ```
 
-## 2. Install pnpm (optional)
+It must print `v24` or higher.
+
+## 2. Install pnpm
 
 The CoMPAS OpenSCD repositories use [pnpm](https://pnpm.io/).
-You need it only if you run CoMPAS OpenSCD locally (see step 4).
 
 ```bash
 npm install --global pnpm
@@ -28,31 +29,34 @@ npm install --global pnpm
 Any editor works.
 We recommend [Visual Studio Code](https://code.visualstudio.com/). It has good support for TypeScript and web components.
 
-## 4. Get an CoMPAS OpenSCD to test in
+## 4. Run CoMPAS OpenSCD locally
 
-Your plugin runs inside an OpenSCD.
-Choose one of these:
+Your plugin runs inside CoMPAS OpenSCD.
+Run it on your machine:
 
-### Option A: Use the demo (fastest)
+:::{note}
+This is the quickest way to get started: it runs CoMPAS OpenSCD **without the backend**.
+Features and plugins that need the backend, such as saving SCL files with version history, will not work.
+To get them, see **Running with the CoMPAS backend**.
+:::
 
-Open the CoMPAS demo: [demo.compas.energy](https://demo.compas.energy/).
-You need nothing else. This is enough for the Quick Start.
-
-### Option B: Run CoMPAS OpenSCD locally
-
-Run OpenSCD on your machine if you want to work offline or debug the shell.
+% TODO: link "Running with the CoMPAS backend" to the backend section.
 
 ```bash
-git clone https://github.com/com-pas/open-scd.git
-cd open-scd
+git clone https://github.com/com-pas/compas-open-scd.git
+cd compas-open-scd
+git submodule update --init --recursive
 pnpm install
-pnpm run build
-cd packages/distribution
 pnpm start
 ```
 
-This starts a development server. Open the URL that it prints.
-See the [distribution README](https://github.com/com-pas/open-scd/blob/main/packages/distribution/README.md) for details.
+This starts a development server.
+Open the URL that it prints.
+
+### Alternative Setups (ToDo)
+
+- Run CoMPAS locally with backend
+- Run with Development Shell
 
 ## 5. Get an SCL file
 
@@ -62,4 +66,4 @@ Use a file from your own project, or create an empty project in CoMPAS the menu.
 Or download our sample file: {download}`sample.scd </files/sample.scd>`.
 It has one substation with one bay, one bay controller IED with a GOOSE message,
 and the data type templates the IED uses.
-Open it with **Open project** in the menu.
+Open it with **Open project** in the menu and selecte the `scl` file.
