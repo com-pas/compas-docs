@@ -5,7 +5,6 @@ These docs show you how to extend CoMPAS OpenSCD with your own plugins.
 ## Who these docs are for
 
 You are a developer who wants to add a feature to CoMPAS OpenSCD.
-You know JavaScript or TypeScript and some HTML.
 
 You build the plugin in your own repository.
 You do not need access to the CoMPAS repositories.
@@ -35,7 +34,7 @@ Almost every feature of the editor is a **plugin**.
 A plugin gets the open SCL file, shows it, and can change it.
 Your plugin can also use the backend, for example to store its own data.
 
-Plugins let companies and people build features without changing the editor.
+Plugins lets you build features without changing the editor.
 You build your plugin in your own repository.
 You can share it with the community or keep it for your own work.
 
