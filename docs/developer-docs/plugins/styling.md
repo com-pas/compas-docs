@@ -1,6 +1,6 @@
 # Styling your plugin
 
-Every distribution of OpenSCD has its own brand: colors, fonts and corner radius.
+Every distribution of CoMPAS OpenSCD has its own brand: colors, fonts and corner radius.
 Users can also switch between light and dark mode.
 Your plugin should fit all of them **without any change**.
 
