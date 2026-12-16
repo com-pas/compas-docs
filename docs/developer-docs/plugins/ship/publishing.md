@@ -1,5 +1,8 @@
 # Publishing your plugin
 
+Your plugin works locally. Now make it available to users.
+This page shows how CoMPAS loads a plugin, and then how to **bundle**, **host** and **version** yours.
+
 ## How OpenSCD loads a plugin
 
 A plugin is a **web component**, exported as the **default export** of a JavaScript module.
