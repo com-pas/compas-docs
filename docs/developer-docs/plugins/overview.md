@@ -7,18 +7,18 @@ Your own plugins work the same way as the built-in ones.
 ## What a plugin is
 
 A plugin is a [web component](https://developer.mozilla.org/en-US/docs/Web/API/Web_components): a custom HTML element in a JavaScript module.
-CoMPAS OpenSCD gives it the open document, and the plugin sends its changes back as [edits](../core-concepts/editing.md).
+CoMPAS OpenSCD gives it the open document, and the plugin dispatches its changes as [edit events](../core-concepts/editing.md).
 [How plugins work](../core-concepts/how-plugins-work.md) explains the details.
 
 ## The three kinds
 
 The kind decides where CoMPAS OpenSCD shows the plugin and when it calls it.
 
-| Kind | Where it shows | When it runs | What the plugin provides |
-| ---- | -------------- | ------------ | ------------------------ |
-| **Editor** | A tab in the main window | While its tab is open | The element itself: it renders the UI |
-| **Menu** | An item in the menu | When the user selects the item | A `run()` method |
-| **Validator** | An item in the validation menu | After each change to the document, and on demand | A `validate()` method |
+| Kind | What you write | When it runs | Where the user sees it |
+| ---- | -------------- | ------------ | ---------------------- |
+| **Editor** | An element that renders | While its tab is open | A tab in the main window |
+| **Menu** | An `async run()` method | When the user selects the menu item | An item in the menu |
+| **Validator** | An `async validate()` method | After every change to the document, or manually | Issues in the diagnostics view |
 
 To choose, ask what the user does with your feature:
 
@@ -34,7 +34,7 @@ To choose, ask what the user does with your feature:
 ## How a plugin gets into CoMPAS OpenSCD
 
 CoMPAS OpenSCD keeps a **plugin list**.
-Each entry says where to load the plugin from, what kind it is and how to show it.
+Each entry says where to load the plugin from (`src`), what kind it is (`kind`) and how to show it (`name`, `icon`).
 The **Plug-ins** dialog in the menu shows this list, and users can turn each plugin on or off there.
 
 There are two ways to add an entry:
@@ -45,29 +45,6 @@ There are two ways to add an entry:
 * **In a distribution.** The distribution adds the plugin to its plugin list.
   It is then available to all users.
   See [Integrating your plugin](./ship/integration.md).
-
-An entry in the plugin list looks like this:
-
-```js
-{
-  name: 'Substation',
-  src: '/oscd-plugins/editors/Substation.js',
-  kind: 'editor',
-  icon: 'margin',
-  activeByDefault: true,
-  requireDoc: true,
-}
-```
-
-| Field | Meaning |
-| ----- | ------- |
-| `name` | The label of the tab or menu item. |
-| `src` | The URL of the plugin's JavaScript module. |
-| `kind` | `editor`, `menu` or `validator`. |
-| `icon` | A [Material Icon](https://fonts.google.com/icons) name. |
-| `activeByDefault` | The plugin is turned on when the user resets the plugins. |
-| `requireDoc` | The plugin needs an open document. Without one, the tab is hidden and the menu item is disabled. |
-| `position` | Menu plugins only: `top`, `middle` or `bottom` of the menu. |
 
 ## Real plugins to learn from
 
