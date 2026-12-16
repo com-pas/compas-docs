@@ -71,10 +71,17 @@ To add your plugin to CoMPAS OpenSCD itself, open a pull request in [com-pas/com
 
 ## Bundle into the distribution
 
-A distribution can also **download** the plugin at build time and serve it itself.
+A distribution can also copy the built plugin into its own build and serve it itself.
 Then the plugin works without access to your server, for example in a **closed network**.
 
-In CoMPAS OpenSCD you do this in two steps:
+CoMPAS OpenSCD has two ways to do this:
+
+* **[Remote plugins](#remote-plugins)** download the plugin from its URL. Use this when your plugin is hosted at a URL.
+* **[Git submodule](#git-submodule)** copies the plugin from a branch of your repository that holds the built files.
+
+Both put the plugin under `/external-plugins/`, and with both you add an entry to `public/js/plugins.js`.
+
+### Remote plugins
 
 1. **Download it.** Add the plugin to [`distribution/remote-plugins.json`](https://github.com/com-pas/compas-open-scd/blob/main/distribution/README.md).
    The build downloads it and puts it into the Docker image under `/external-plugins/`.
@@ -114,7 +121,7 @@ The download does not change `plugins.js`. You need both steps.
 
 ### Git submodule
 
-A distribution can also include the plugin repository as a **Git submodule**.
+The distribution includes the plugin repository as a **Git submodule**.
 CoMPAS OpenSCD does this for several plugins, such as the Publisher, in [`packages/external-plugins`](https://github.com/com-pas/compas-open-scd/tree/main/packages/external-plugins).
 The distribution then chooses which commit of the plugin it uses.
 
