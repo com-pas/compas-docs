@@ -7,7 +7,7 @@
 :link: overview
 :link-type: doc
 
-CoMPAS OpenSCD has three kinds of plugins: **Editor**, **Menu** and **Validator**. All three are web components. The kind decides where …
+What a plugin is, the three **kinds** and how a plugin gets into CoMPAS OpenSCD. Start here.
 
 :::
 
@@ -15,7 +15,7 @@ CoMPAS OpenSCD has three kinds of plugins: **Editor**, **Menu** and **Validator*
 :link: plugin-kinds/index
 :link-type: doc
 
-3 items
+**Editor**, **Menu** and **Validator**: where each kind appears and how to write one.
 
 :::
 
@@ -23,7 +23,7 @@ CoMPAS OpenSCD has three kinds of plugins: **Editor**, **Menu** and **Validator*
 :link: edits
 :link-type: doc
 
-A plugin **never changes `doc` directly**. It describes the change as an **edit** and dispatches it to the shell in an event. The shell …
+Change the SCL document with **edits**: insert, move, set attributes and remove, with undo and redo for free.
 
 :::
 
@@ -31,7 +31,7 @@ A plugin **never changes `doc` directly**. It describes the change as an **edit*
 :link: styling
 :link-type: doc
 
-Every distribution of OpenSCD has its own brand: colors, fonts and corner radius. Users can also switch between light and dark mode. …
+Use the **theme variables** and UI components, so your plugin fits every brand and light and dark mode.
 
 :::
 
@@ -39,7 +39,7 @@ Every distribution of OpenSCD has its own brand: colors, fonts and corner radius
 :link: technology-choices
 :link-type: doc
 
-A plugin is a web component. You can build it with any tool that produces one. This page shows what OpenSCD expects, and how to meet it …
+What CoMPAS OpenSCD expects from a plugin, and how to build one with **Lit**, plain JavaScript, Vue or Svelte.
 
 :::
 
@@ -47,7 +47,7 @@ A plugin is a web component. You can build it with any tool that produces one. T
 :link: storing-data
 :link-type: doc
 
-Plugins often need to remember something: a filter, a selected tab, user settings or a configuration that the whole team uses. Where you …
+Remember settings and data: in **local storage**, on the **server** or in the **SCL file**.
 
 :::
 
@@ -55,7 +55,7 @@ Plugins often need to remember something: a filter, a selected tab, user setting
 :link: ship/index
 :link-type: doc
 
-2 items
+Make your plugin available: **publish** it at a URL and **integrate** it into a distribution.
 
 :::
 
