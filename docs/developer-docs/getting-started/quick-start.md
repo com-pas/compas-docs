@@ -114,10 +114,8 @@ CoMPAS OpenSCD loads the file as it is, so it must be one plain JavaScript modul
 :::{note}
 Here you add the plugin manually by URL, which is the quick way to try it out.
 Plugins can also be shipped with a CoMPAS OpenSCD distribution, so they are available for all users without this step.
-See [Integrating your plugin](../plugins/integration.md).
+See [Integrating your plugin](../plugins/ship/integration.md).
 :::
-
-% TODO: check the link path once the Integration page is written.
 
 ## 4. See it run
 
@@ -157,8 +155,6 @@ In the Tutorial you build a plugin that changes it, with undo and redo.
 ## See also
 
 * [Tutorial](../tutorial/index.md): build a plugin that changes the document.
-* [How plugins work](../core-concepts/index.md)
+* [How plugins work](../core-concepts/how-plugins-work.md)
 * [Plugin kinds](../plugins/plugin-kinds/index.md)
 * [Plugin API](../reference/plugin-api.md)
-
-% TODO: check the links above once the pages are written.
