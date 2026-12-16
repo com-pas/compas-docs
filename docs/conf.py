@@ -56,6 +56,7 @@ html_theme_options = {
         },
     ],
     "show_toc_level": 2,
+    "use_edit_page_button": True,  # "Edit on GitHub" link, to invite contributions
     "search_as_you_type": True,  # live results under the ⌘K search box
     "navigation_with_keys": True,
     "footer_start": ["compas-footer"],
@@ -66,7 +67,14 @@ html_theme_options = {
 }
 
 html_sidebars = {"index": []}  # landing page: full width, no sidebar
-html_context = {"default_mode": "auto"}  # follow the OS light/dark preference
+html_context = {
+    "default_mode": "auto",  # follow the OS light/dark preference
+    # Where the "Edit on GitHub" button points: github.com/com-pas/compas-docs/edit/main/docs/<page>
+    "github_user": "com-pas",
+    "github_repo": "compas-docs",
+    "github_version": "main",
+    "doc_path": "docs",
+}
 
 # -- Mermaid -----------------------------------------------------------------
 
