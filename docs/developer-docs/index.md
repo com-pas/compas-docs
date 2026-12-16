@@ -1,5 +1,8 @@
 # Developer Docs
 
+Extend CoMPAS OpenSCD with your own plugins: from your first plugin to shipping it to users.
+New here? Start with **Getting Started**.
+
 ::::{grid} 1 2 2 2
 :gutter: 3
 
@@ -7,7 +10,7 @@
 :link: getting-started/index
 :link-type: doc
 
-3 items
+Who these docs are for, **set up** your environment and build your first plugin in the **quick start**.
 
 :::
 
@@ -15,7 +18,7 @@
 :link: tutorial/index
 :link-type: doc
 
-This section is not written yet.
+Build a complete plugin step by step, from an empty project to a working editor. *Coming soon.*
 
 :::
 
@@ -23,7 +26,7 @@ This section is not written yet.
 :link: core-concepts/index
 :link-type: doc
 
-This section is not written yet.
+How CoMPAS OpenSCD works: the **architecture**, the **SCL document**, how plugins are loaded and how **editing** works.
 
 :::
 
@@ -31,7 +34,7 @@ This section is not written yet.
 :link: plugins/index
 :link-type: doc
 
-8 items
+Write plugins: the plugin **kinds**, **edits**, **styling**, **storing data** and how to **ship** your plugin.
 
 :::
 
@@ -39,7 +42,7 @@ This section is not written yet.
 :link: deployment/index
 :link-type: doc
 
-This section is not written yet.
+Configure and run your own **distribution** of CoMPAS OpenSCD. *Coming soon.*
 
 :::
 
@@ -47,7 +50,7 @@ This section is not written yet.
 :link: reference/index
 :link-type: doc
 
-5 items
+The **plugin API**, the **edit API** and the **backend APIs** in detail. *Coming soon.*
 
 :::
 
