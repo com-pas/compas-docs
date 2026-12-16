@@ -82,7 +82,37 @@ If your plugin uses only `oscd-ui`, you can map `--oscd-theme-*` to `--oscd-*` d
 
 The `oscd-api` contract has a [complete mapping](https://github.com/openscd/oscd-api/blob/main/docs/theming.md#supported-openscd-variables) with all variables and their default values. Copy it and remove what you don't need.
 
-## Component libraries
+## UI components
+
+All plugins run in the same page and share one registry of custom element tags.
+If two plugins register the same tag, for example `md-text-button`, in different versions, the second one fails.
+So register UI components inside your plugin, then theme them.
+
+### Register
+
+Register UI components **inside your plugin's shadow root** with [scoped elements](https://open-wc.org/docs/development/scoped-elements/):
+
+```ts
+import { ScopedElementsMixin } from '@open-wc/scoped-elements/lit-element.js';
+import { MdTextButton } from '@scopedelement/material-web/button/MdTextButton.js';
+
+export default class MyPlugin extends ScopedElementsMixin(LitElement) {
+  static scopedElements = {
+    'md-text-button': MdTextButton,
+  };
+
+  render() {
+    return html`<md-text-button>Save</md-text-button>`;
+  }
+}
+```
+
+* OpenSCD and CoMPAS already load the scoped registry polyfill. You need it only in your own dev setup.
+* For Material Web, use [`@scopedelement/material-web`](https://www.npmjs.com/package/@scopedelement/material-web), a fork that does not register tags globally.
+* Import the class file (`button/MdTextButton.js`), not the kebab-case file (`button/text-button.js`). The kebab-case file registers the tag globally.
+* Do not use the old `@material/mwc-*` components in new plugins.
+
+### Theme
 
 Libraries such as [Material Web](https://material-web.dev/) have their own variables, for example `--md-sys-color-primary`.
 Set them **inside your plugin**, from your own variables:
