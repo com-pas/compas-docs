@@ -52,17 +52,7 @@ export const officialPlugins = [
 ];
 ```
 
-The entry has these fields:
-
-| Field | Meaning |
-| ----- | ------- |
-| `name` | The label of the tab or menu item. |
-| `src` | The URL of the plugin's JavaScript module. |
-| `kind` | `editor`, `menu` or `validator`. |
-| `icon` | A [Material Icon](https://fonts.google.com/icons) name. |
-| `activeByDefault` | The plugin is turned on when the user resets the plugins. |
-| `requireDoc` | The plugin needs an open document. Without one, the tab is hidden and the menu item is disabled. |
-| `position` | Menu plugins only: `top`, `middle` or `bottom` of the menu. |
+See [Plugin list](../../reference/plugin-list.md) for all fields.
 
 The browser loads the plugin from your server at runtime.
 If you [version your plugin](./publishing.md#3-version-it), point to one version, so a new release does not change the distribution without notice.
@@ -179,5 +169,6 @@ git commit -m "chore: update my-plugin"
 * [Publishing your plugin](./publishing.md)
 * [Configure your distribution](../../deployment/index.md)
 * [Plugins overview](../overview.md)
+* [Plugin list](../../reference/plugin-list.md) (reference)
 
 % TODO: link "Configure your distribution" to its page once written.
