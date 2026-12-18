@@ -74,12 +74,58 @@ Typical uses:
 
 This API is part of the CoMPAS backend. It does not work in plain OpenSCD.
 
-{/*
-TODO: add a short example once the API details are documented:
-  - base URL and how a plugin finds it in a distribution
-  - how a plugin gets the user's token (Keycloak) for the request
-  - create, read, update and list a resource
-*/}
+Each resource has a **type**, a **name** and a **version**.
+Use a type that is unique to your plugin, such as `my-plugin_settings`.
+Every save creates a new version. Reading `latest` gives you the newest one.
+
+### Save
+
+Send the content as a form. `nextVersionType: 'patch'` lets the backend count up the version for you.
+
+```js
+const baseUrl = '/compas-scl-data-service';
+
+async function saveSettings(settings) {
+  const form = new FormData();
+  form.append('type', 'my-plugin_settings');
+  form.append('name', 'team-defaults');
+  form.append('content-type', 'application/json');
+  form.append('content', new Blob([JSON.stringify(settings)], { type: 'application/json' }));
+  form.append('data-compatibility-version', '1.0.0');
+  form.append('nextVersionType', 'patch');
+
+  const response = await fetch(`${baseUrl}/plugins/resources`, {
+    method: 'POST',
+    body: form,
+  });
+  if (!response.ok) throw new Error(`Save failed: ${response.status}`);
+  return response.json(); // { id, type, name, version, ... }
+}
+```
+
+### Load
+
+Get the newest version by type and name. `content` is a string, so parse it.
+
+```js
+async function loadSettings() {
+  const response = await fetch(
+    `${baseUrl}/plugins/resources/my-plugin_settings/team-defaults/latest`,
+  );
+  if (response.status === 404) return null; // nothing saved yet
+  if (!response.ok) throw new Error(`Load failed: ${response.status}`);
+
+  const entry = await response.json(); // { version, uploadedAt, content, ... }
+  return JSON.parse(entry.content);
+}
+```
+
+`/compas-scl-data-service` is the default address of the SCL Data Service in CoMPAS OpenSCD.
+The user can change it in the CoMPAS settings.
+The deployment handles the login, so the request needs no token.
+
+Use `data-compatibility-version` for the format of your content.
+Increase it when you change the format, so your plugin knows which data it can read.
 
 See [Backend APIs: Plugins Custom Resources](../reference/backend-apis.md) for all endpoints and fields.
 
