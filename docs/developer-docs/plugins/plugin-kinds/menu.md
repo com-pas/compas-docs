@@ -96,17 +96,9 @@ export default class HelloWizard extends HTMLElement {
 }
 ```
 
-* **`detail.wizard`** is a function that returns the pages of the wizard.
-* **`content`** lists the inputs as plain objects. `kind` is `TextField`, `Select` or `Checkbox`.
-  The shell checks `required` before it calls `action`.
-* **`primary.action`** runs when the user clicks the button. It gets the inputs in the same order as `content`.
-  It returns edits or another wizard. Here it returns a wizard that shows the greeting.
-* The shell adds a **Close** button to every page.
-* `bubbles` and `composed` let the event reach the shell.
+When the user clicks **Greet**, the shell calls `action` with the inputs. It returns a new wizard that shows the greeting.
 
-:::{note}
-The `wizard` event is a feature of the CoMPAS OpenSCD shell, not of the OpenSCD plugin API.
-:::
+See [`wizard` event](../../reference/plugin-api.md#wizard-compas-only) for all fields of the page and the inputs.
 
 ## Changing the document
 
