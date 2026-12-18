@@ -50,7 +50,7 @@ Configure and run your own **distribution** of CoMPAS OpenSCD. *Coming soon.*
 :link: reference/index
 :link-type: doc
 
-The **plugin API**, the **edit API** and the **backend APIs** in detail. *Coming soon.*
+The **plugin API**, the **edit API**, the **plugin list** and the **backend APIs** in detail.
 
 :::
 
