@@ -69,13 +69,22 @@ Create elements with `createElementNS` and the document's namespace.
 
 ## Move
 
-Insert a node that is already in the document. It moves to the new place:
+There is no move edit. Use **Insert** with an element that is already in the document:
+it is taken out of its old parent and inserted at the new place.
+
+This moves bay `Q01` from voltage level `E1` to the end of voltage level `E2`:
 
 ```ts
+const bay = this.doc.querySelector('VoltageLevel[name="E1"] > Bay[name="Q01"]');
+const e2 = this.doc.querySelector('VoltageLevel[name="E2"]');
+
 this.dispatchEvent(
-  newEditEventV2({ parent: otherVoltageLevel, node: bay, reference: null }),
+  newEditEventV2({ parent: e2, node: bay, reference: null }),
 );
 ```
+
+`reference: null` puts the bay last. To put it before another element, pass that element as `reference`.
+Undo moves the bay back to `E1`.
 
 ## Set attributes
 
@@ -157,5 +166,6 @@ this.dispatchEvent(
 ## See also
 
 * [Editing the document](../core-concepts/editing.md): why plugins dispatch edits
+* [Edit API](../reference/edit-api.md) (reference)
 * [`@openscd/oscd-api`](https://github.com/openscd/oscd-api): edit types and helpers
 * [Edit API v2 in open-scd](https://github.com/com-pas/open-scd/blob/main/docs/core-api/edit-api.md): full specification
