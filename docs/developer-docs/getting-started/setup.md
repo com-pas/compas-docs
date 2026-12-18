@@ -37,10 +37,8 @@ Run it on your machine:
 :::{note}
 This is the quickest way to get started: it runs CoMPAS OpenSCD **without the backend**.
 Features and plugins that need the backend, such as saving SCL files with version history, will not work.
-To get them, see **Running with the CoMPAS backend**.
+To get them, see [Running the CoMPAS stack locally](../../contribute/development.md#running-the-compas-stack-locally).
 :::
-
-% TODO: link "Running with the CoMPAS backend" to the backend section.
 
 ```bash
 git clone https://github.com/com-pas/compas-open-scd.git
@@ -55,7 +53,7 @@ Open the URL that it prints.
 
 ### Alternative Setups (ToDo)
 
-- Run CoMPAS locally with backend
+- Run CoMPAS locally with backend: see [Running the CoMPAS stack locally](../../contribute/development.md#running-the-compas-stack-locally)
 - Run with Development Shell
 
 ## 5. Get an SCL file

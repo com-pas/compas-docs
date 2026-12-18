@@ -1,7 +1,295 @@
-# Contribute
+# Contributing to CoMPAS
 
-For contributors and maintainers who change CoMPAS itself: the OpenSCD core, the official plugins, the backend services and these docs.
+First off, thanks for taking the time to contribute!
+
+The following is a set of guidelines for contributing to the CoMPAS project.
+These are mostly guidelines, sometimes rules.
+Use your best judgment, and feel free to propose changes to this document in a pull request.
+
+::::{grid} 1 2 2 2
+:gutter: 3
+
+:::{grid-item-card} Community
+:link: community
+:link-type: doc
+
+Get **support** on **Slack**, through **GitHub Issues** and the **mailing lists**, and report **security vulnerabilities**.
+
+:::
+
+:::{grid-item-card} Mission
+:link: mission
+:link-type: doc
+
+**Why** CoMPAS exists and what the project wants to achieve.
+
+:::
+
+:::{grid-item-card} Governance
+:link: governance
+:link-type: doc
+
+How the project is run: **LF Energy**, the **Technical Charter**, **committers** and the **TSC**.
+
+:::
+
+:::{grid-item-card} Developing
+:link: development
+:link-type: doc
+
+The CoMPAS **components**, **local development** and the **tooling** you need.
+
+:::
+
+:::{grid-item-card} Styleguide
+:link: style-guide
+:link-type: doc
+
+**Language**, **copyright headers**, Java style and **commit messages**.
+
+:::
+
+:::{grid-item-card} Pull requests
+:link: pull-requests
+:link-type: doc
+
+**Branches**, **labels** for the release notes and **code review**.
+
+:::
+
+:::{grid-item-card} Docs
+:link: docs
+:link-type: doc
+
+Improve these docs: **edit a page** on GitHub or build the site **locally**.
+
+:::
+
+:::{grid-item-card} Maintainers
+:link: maintainers/index
+:link-type: doc
+
+**Release** software, set up **GitHub Actions** and **Dependabot**, and **deploy** the demo.
+
+:::
+
+::::
+
+## Code of Conduct
+
+This project applies the [LF Energy Code of Conduct](https://www.lfenergy.org/about/code-of-conduct/).
+By participating, you are expected to uphold this code.
+Please report unacceptable behavior to the project's Technical Steering Committee [CoMPAS-tsc@lists.lfenergy.org](mailto:CoMPAS-tsc@lists.lfenergy.org).
+
+## License and Developer Certificate of Origin
+
+By contributing to the CoMPAS project, you accept and agree to the following terms and conditions for your present and future contributions submitted to CoMPAS.
+
+All contributions to this project are licensed under the license stipulated at the corresponding sub-repository.
+Except where otherwise explicitly indicated, CoMPAS is an open source project licensed under the [Apache License, version 2.0](http://www.apache.org/licenses/LICENSE-2.0/).
+
+The project requires the use of the [Developer Certificate of Origin (DCO)](https://developercertificate.org/).
+The DCO is a legally binding statement asserting that you have the right to submit your contribution and to license it under the project's applicable license.
+
+Contributors sign-off that they adhere to the term of the DCO by adding a `Signed-off-by` line to commit messages.
+The DCO sign-off must be attached to every contribution made by every contributor.
+
+Here is an example `Signed-off-by` line, that indicates the contributor accepts the DCO:
+
+```text
+This is my commit message.
+
+Signed-off-by: Name Surname <name.surname@entity.com>
+```
+
+You can write it manually but Git even has a -s command line option to append this automatically to your commit message:
+
+```sh
+git commit -s -m 'This is my commit message'
+```
+
+Note that checks will be performed during the integration in order to require that commits in a Pull Request contain valid `Signed-off-by` lines.
+
+## How Can I Contribute?
+
+## Community refinements
+
+Online community refinement sessions can be scheduled ad-hoc e.g. via Slack.
+Feedback on stories/features can be put in the Github issue.
+
+% TODO: confirm the refinement schedule. This page says both "ad-hoc" and "Every monday at 10AM CET".
+
+### Prepared topics
+
+Topics to refine can be shared and published on the #compas channel on our [LFEnergy Slack](https://lfenergy.slack.com/).
+You can ask feedback upfront as well.
+
+### Add your own topics
+
+Everybody can suggest topics for the refinement.
+To do this, join the [LFEnergy Slack](https://lfenergy.slack.com/) if not already, and put your topics in the #compas channel.
+You can just do this by writing a message like "I want to add something to the refinement this Monday, namely..." or add a comment to the already prepared topics if available (see [Prepared topics](#prepared-topics)).
+
+### Reporting Bugs and Suggesting Enhancements
+
+Bugs and enhancement suggestions are tracked as [GitHub issues](https://guides.github.com/features/issues/).
+Create an issue in the repository where it belongs (an issue about the CIM to IEC 61850 mapping belongs in the [CIM Mapping repository](https://github.com/com-pas/compas-cim-mapping) for example) and provide the following information by filling in the template, which is either an issue or a bug.
+
+When an issue is created, it is automatically being added to the `To do` column of the specific repository.
+This means it's added, but not yet refined.
+Every monday at 10AM CET, there is a Community Refinement (see our mailing list [calendar](https://lists.lfenergy.org/g/CoMPAS/calendar), everybody can join) where issues are being discussed that are not refined yet.
+Your issue is one of them.
+Once it's accepted and refined, it goes to the `Ready for development` column and it's ready to be implemented/fixed.
+
+Before creating bug reports or suggesting enhancement, please **perform a [cursory search](https://github.com/search?q=+is%3Aissue+user%3Acom-pas)** to see if the problem has already been reported.
+You can add a search term to the upper left search bar.
+If it has **and the issue is still open**, add a comment to the existing issue instead of opening a new one.
+
+When in doubt, ask your question on our [LFEnergy slack](https://lfenergy.slack.com/) in the `#compas` channel.
+Or you can contact the team directly to talk about your ideas at [CoMPAS-dev@lists.lfenergy.org](mailto:CoMPAS@lists.lfenergy.org).
+
+> **Note:** If you find a **Closed** issue that seems like it is the same thing that you're experiencing, open a new issue and include a link to the original issue in the body of your new one.
+
+### Contributing Code
+
+Code Contribution is tracked as [GitHub Pull Requests](https://help.github.com/en/articles/about-pull-requests).
+Crafting a good pull request takes time and energy, but we will help as much as we can, but be prepared to follow our iterative process.
+The iterative process has several goals:
+
+- maintain the software quality,
+- fix problems that are important to users,
+- engage the community in working toward the best possible software features,
+- enable a sustainable system for maintainers to review contributions.
+
+Please follow these steps to have your contribution considered by the maintainers:
+
+1. Follow all instructions in the [pull requests section](pull-requests.md)
+2. Follow the [styleguides](style-guide.md)
+3. After you submit your pull request, verify that all [status checks](https://help.github.com/articles/about-status-checks/) are passing.
+5. Request a GitHub review by one of the projects' Committers
+6. Follow their instructions or discuss the requested changes. Please don't take criticism personally, it is normal to iterate on this step several times.
+7. Repeat step 6 until the pull request is merged!
+
+Continuous integration is set up to run on all branches automatically and will often report problems, so don't worry about getting everything perfect on the first try (SonarCloud Analysis is a notorious problem source).
+Until you add a reviewer, you can trigger as many builds as you want by amending your commits.
+The status checks enforce the following:
+
+- All tests in the test suite pass.
+- Checkstyle and SonarCloud report no violations.
+- The code coverage is high enough (currently about 80%).
+
+### Tools to contribute
+
+Continuous integration is setup automatically on all contributions.
+However, it's faster to iterate locally to fix problems than waiting for the status checks to finish.
+There are many tools that can be used to do the verifications that are enforced by all status checks.
+The most simple and universal tool is maven, but IDE integrations can be used to get more immediate feedback.
+Most of the team uses IntelliJ IDEA, but others IDEs can be used, for example the Eclipse IDE.
+
+### Definition of Done
+
+Before finishing a requirement, you need to check if everything is done for that particular requirement.
+For that, we have a Definition of Done; the DoD decides when a requirement is really done.
+
+Note: A Definition of Done is not a static list.
+It can be modified any time, if people feel like corrections should be made.
+
+Current Definition of Done:
+
+- Assumptions of requirements are met.
+- Required documentation is done.
+- (Software) Requirement is accepted and got a thumbs up from the Maintainer via an accepted Pull Request.
+- (Software) The build succeeds without failures.
+- (Software) All tests in the test suite pass.
+- (Software) Code style checks report no violations.
+- (Software) Code coverage is high enough (a minimum of 80% is covered).
+- (Software) If applicable, the added Unit Test is written, executed and passed.
+- (Software) Security analysis (vulnerability detection) doesn't spot unaddressed issues.
+
+### How-to begin
+
+Before you start your coding journey within the CoMPAS project, there are some things we have to talk about.
+Some things that will make your start a little easier!
+On the [developing](development.md) page information about tooling can be found.
+
+#### Agenda
+
+Meetings related to the CoMPAS project can be found here: [CoMPAS calendar](https://zoom-lfx.platform.linuxfoundation.org/meetings/compas)
+
+#### Slack channel
+
+One of the first important things, is to meet the community.
+Feel free to introduce yourself by joining the channel 'compas' on [LF Energy Slack](https://slack.lfenergy.org/)!
+
+The Slack channel is the first communication platform within the CoMPAS project (besides email and the GitHub platform), so if you need help for example you can use Slack!
+
+#### Documenting
+
+A good (open source) project requires documentation.
+We have two places for our documentation
+
+##### LF Energy Wiki
+
+LF Energy has its own [CoMPAS specific Wiki](https://wiki.lfenergy.org/display/HOME/CoMPAS).
+This is the place for documentation about CoMPAS in general (like roadmap and the community call agendas).
+
+#### Architecture and technologies
+
+For all architecture and technology choices (for example frameworks, build tools, database choices, etcetera), please check the source code (duh!) and our [CoMPAS Architecture GitHub Pages](https://com-pas.github.io/compas-architecture/).
+
+### Copyright and Licensing
+
+Copyright and license information is done on per-file basis.
+We use the specification of [REUSE](https://reuse.software/spec/) to ensure that copyright information of the project is clear and can be analyzed in an automated fashion.
+
+Every source code repository within CoMPAS has a GitHub Action for checking against the REUSE specification.
+
+For more information, check the [Copyright Guidelines](style-guide.md#copyright-guidelines) section.
+
+### GitHub Project Boards
+
+For managing the CoMPAS issues created in all the separate repositories, we use the [Projects Board](https://github.com/orgs/com-pas/projects) of Github.
+CoMPAS uses 2 different Project Boards: One for [Pull Requests](https://github.com/orgs/com-pas/projects/2) and one for the [Issues](https://github.com/orgs/com-pas/projects/1).
+
+When creating Pull Requests or Issues, it will automatically create issues or Pull Requests on the Project Boards.
+This is done by the Automate Projects GitHub Action (take a look at the [action from the Data Service](https://github.com/com-pas/compas-core/blob/master/.github/workflows/automate-projects.yml) for example).
+Changing the status of Issues / Pull Requests is also handled automatically by the GitHub Action.
+
+Issues and Pull Requests can be moved on both the Project Boards and on the boards of the specific repository itself.
+It synchronizes automatically.
+
+% TODO: check that the boards and the "Automate Projects" action still work. GitHub has retired classic project boards.
+
+## GitHub Pages
+
+This site is provided as a [GitHub pages site](https://com-pas.github.io/contributing/).
+The content is maintained and edited on [GitHub](https://github.com/com-pas/contributing) in the directory "docs".
+Contributors are only allowed to contribute by editing the content on GitHub and must do so by presenting their modifications as *pull-request* to the community.
+The diagrams on this page are created using [DrawIO](https://github.com/jgraph/drawio-desktop/releases) and follow [Unified Modeling Language (UML)](https://www.omg.org/spec/UML/).
+The drawIO design file is available on this site: [/blob-files/CoMPAS.drawio](https://github.com/com-pas/contributing/tree/master/docs/blob-files).
+Modification made to UML diagrams on this site must be made in this file and the modified file must be part of the pull request.
+
+:::{note}
+This guide now lives in the [compas-docs](https://github.com/com-pas/compas-docs) repository.
+See [Docs](docs.md) for how to change it.
+:::
+
+## See also
+
+* [Community](community.md)
+* [Developing](development.md)
+* [Pull requests](pull-requests.md)
 
 ```{toctree}
+:hidden:
 :maxdepth: 2
+
+Community <community>
+Mission <mission>
+Governance <governance>
+Developing <development>
+Styleguide <style-guide>
+Pull requests <pull-requests>
+Docs <docs>
+Maintainers <maintainers/index>
 ```
