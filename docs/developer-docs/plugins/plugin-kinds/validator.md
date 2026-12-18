@@ -74,31 +74,10 @@ See [Integrating your plugin](../ship/integration.md) for all fields and how to 
 
 ## Reporting issues
 
-Dispatch one `issue` event for each issue. The event detail has these fields:
+Dispatch one **`issue` event** for each issue, as in the example above.
+Set `validatorId` to `this.pluginId`, so CoMPAS OpenSCD can group and clear your issues.
 
-| Field | Type | Meaning |
-| ----- | ---- | ------- |
-| `validatorId` | `string` | Set to `this.pluginId`. The shell sets `pluginId` to the plugin's `src`. It uses it to group and clear the issues. |
-| `title` | `string` | Short description of the issue. |
-| `message` | `string` (optional) | More detail, for example where the issue is. |
-| `element` | `Element` (optional) | The element that has the issue. Set it so the user can find the issue. |
-
-The event must bubble and be composed, so it leaves the plugin's shadow DOM.
-
-In TypeScript, use the helper `newIssueEvent` from `@compas-oscd/core`:
-
-```ts
-import { newIssueEvent } from '@compas-oscd/core';
-
-this.dispatchEvent(newIssueEvent({ validatorId: this.pluginId, title: 'IED has no name' }));
-```
-
-:::{caution}
-`newIssueEvent` is part of the deprecated history API in `@compas-oscd/core`.
-It is still the way the built-in validators report issues.
-:::
-
-% TODO: confirm the future replacement for issue reporting (oscd-api).
+See [`issue` event](../../reference/plugin-api.md#issue-compas-only) for all fields.
 
 ## Tips
 
